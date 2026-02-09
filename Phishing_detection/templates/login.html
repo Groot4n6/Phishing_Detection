@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CyberShield Login</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="card">
+
+<div class="shield">🛡</div>
+
+<h1>CyberShield</h1>
+<p class="subtitle">Secure Access Portal</p>
+
+<form method="POST">
+
+<input name="username" placeholder="Username" required>
+<input name="password" type="password" placeholder="Password" required>
+
+<div style="display:flex; gap:10px;">
+<button name="role" value="user">👤 User Login</button>
+<button name="role" value="admin">🛡 Admin Login</button>
+</div>
+
+</form>
+<p class="auth-text">
+New user? <a href="/register">Register here</a>
+</p>
+
+
+<hr style="margin:20px 0; border-color:#333;">
+
+<button onclick="window.location.href='/google-login'"
+style="
+background:white;
+color:black;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+">
+
+<img src="https://img.icons8.com/color/24/google-logo.png">
+Login with Google
+</button>
+
+<p style="margin-top:15px; font-size:12px; color:#888;">
+Authorized access only. All logins are monitored.
+</p>
+
+</div>
+
+
+<footer>
+© 2026 CyberShield | Login Portal
+</footer>
+
+</div>
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01CYBERSHIELDSECURITY";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x=0;x<columns;x++)
+    drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ffff"; // neon blue
+    ctx.shadowColor="#00ffff";
+    ctx.shadowBlur=8;
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.985)
+            drops[i]=0;
+
+        drops[i]++;
+    }
+}
+
+// Slower speed
+setInterval(draw,70);
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CyberShield</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+<div class="card">
+
+<div class="shield">🛡</div>
+<h1>CyberShield</h1>
+<p class="subtitle">Advanced Phishing Detection System</p>
+
+<form method="POST">
+<input name="url" placeholder="Enter URL to scan..." required>
+<button type="submit">Scan Website</button>
+</form>
+
+{% if result %}
+
+<div class="terminal">
+> Initializing scan...<br>
+> URL structure checked<br>
+> WHOIS verification done<br>
+> Detection completed
+</div>
+
+<!-- 🔍 REASONS SECTION -->
+<div class="logs">
+<h3>🔍 Detection Reasons</h3>
+
+{% for r in reasons %}
+<p>• {{ r }}</p>
+{% endfor %}
+
+</div>
+
+<div class="result {% if 'Legitimate' in result %}safe{% else %}danger{% endif %}">
+{{ result }}
+</div>
+
+<button class="download" onclick="downloadReport()">⬇ Download Scan Report</button>
+
+{% endif %}
+
+<!-- CYBER FACTS -->
+<div class="facts-box">
+    <h3> Did You Know?</h3>
+    <p id="factText">Loading fact...</p>
+</div>
+
+
+<div class="feedback-box">
+<p>Share your experience with CyberShield.</p>
+
+<button class="feedback-btn"
+onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLScdNdqekYldHkYWnP13Ittiel6dAZEvEo9RgUUWNq04jxADGw/viewform?usp=publish-editor','_blank')">
+Give Feedback
+</button>
+</div>
+
+</div>
+
+<footer>© 2026 CyberShield</footer>
+</div>
+
+<script>
+function downloadReport(){
+const text="CyberShield Scan Report\n\nResult: {{ result }}";
+const blob=new Blob([text],{type:"text/plain"});
+const link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="scan_report.txt";
+link.click();
+}
+</script>
+
+<script>
+const facts = [
+"95% of cyber attacks start with phishing emails.",
+"Over 1.4 million phishing sites are created every month.",
+"HTTPS does NOT always mean a site is safe.",
+"Human error causes 88% of data breaches.",
+"Phishing attacks increased by 300% since 2020.",
+"Most phishing sites live less than 24 hours.",
+"Cybercrime costs the world $10 trillion yearly."
+];
+
+function showFact(){
+    const random = Math.floor(Math.random()*facts.length);
+    document.getElementById("factText").innerText = facts[random];
+}
+
+showFact();
+setInterval(showFact, 6000); // change every 6 sec
+</script>
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01CYBERSHIELDSECURITY";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x=0;x<columns;x++)
+    drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ffff"; // neon blue
+    ctx.shadowColor="#00ffff";
+    ctx.shadowBlur=8;
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.985)
+            drops[i]=0;
+
+        drops[i]++;
+    }
+}
+
+// Slower speed
+setInterval(draw,70);
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>

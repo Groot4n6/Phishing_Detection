@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+<div class="card">
+
+<h1>Register</h1>
+
+<form method="POST">
+<input name="username" placeholder="Username" required>
+<input name="password" type="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+
+<p class="auth-text">
+Already have an account?
+<a href="/">Login here</a>
+</p>
+
+
+</div>
+</div>
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01CYBERSHIELDSECURITY";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x=0;x<columns;x++)
+    drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ffff"; // neon blue
+    ctx.shadowColor="#00ffff";
+    ctx.shadowBlur=8;
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.985)
+            drops[i]=0;
+
+        drops[i]++;
+    }
+}
+
+// Slower speed
+setInterval(draw,70);
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>

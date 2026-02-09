@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CyberShield - Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="analytics-panel">
+
+<h1>🛡 CyberShield Admin Panel</h1>
+
+<h2>📊 Security Analytics</h2>
+
+<div class="stats">
+<div class="stat-box">
+<h3>Total Scans</h3>
+<p>{{ total_scans }}</p>
+</div>
+
+<div class="stat-box danger">
+<h3>Phishing Detected</h3>
+<p>{{ phishing_count }}</p>
+</div>
+</div>
+
+<h3>🛡 Threat Distribution</h3>
+<div class="pie-wrapper">
+<div class="pie phishing"
+style="--p: {{ (phishing_count / total_scans) * 100 if total_scans else 0 }};">
+<span>Phishing</span>
+</div>
+
+<div class="pie legit"
+style="--p: {{ ((total_scans - phishing_count) / total_scans) * 100 if total_scans else 0 }};">
+<span>Legitimate</span>
+</div>
+</div>
+
+<h3></h3>
+
+<div class="feedback-box">
+<p>View feedback submitted by users.</p>
+
+<button class="feedback-btn"
+onclick="window.open('https://docs.google.com/forms/d/1sUm8ma88ND4xMuX62CO6nGLvglQHa8m8dlTzxjqYDRE/edit?chromeless=1#responses','_blank')">
+View Feedback
+</button>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 CyberShield | Admin Panel
+</footer>
+
+</div>
+<script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const letters = "01CYBERSHIELDSECURITY";
+const fontSize = 18;
+const columns = canvas.width / fontSize;
+
+const drops = [];
+for(let x=0;x<columns;x++)
+    drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#00ffff"; // neon blue
+    ctx.shadowColor="#00ffff";
+    ctx.shadowBlur=8;
+    ctx.font=fontSize+"px monospace";
+
+    for(let i=0;i<drops.length;i++){
+        const text=letters[Math.floor(Math.random()*letters.length)];
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.985)
+            drops[i]=0;
+
+        drops[i]++;
+    }
+}
+
+// Slower speed
+setInterval(draw,70);
+
+window.addEventListener("resize",()=>{
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
